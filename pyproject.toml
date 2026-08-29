@@ -191,6 +191,7 @@ exclude = [
     "dist",
     ".eggs",
     "*.egg-info",
+    "docs/superpowers",
 ]
 
 [tool.ruff.lint]
