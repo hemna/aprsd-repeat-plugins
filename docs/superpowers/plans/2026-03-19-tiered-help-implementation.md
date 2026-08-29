@@ -208,7 +208,6 @@ class TestRepeatHelpPlugin(unittest.TestCase):
 
     def test_command_regex_matches_help(self):
         import re
-
         pattern = re.compile(self.plugin.command_regex)
         self.assertIsNotNone(pattern.match('help'))
         self.assertIsNotNone(pattern.match('Help'))
@@ -278,9 +277,7 @@ class TestRepeatHelpPluginProcess(unittest.TestCase):
         mock_nearest.command_name = 'nearest'
         mock_nearest.help_basic.return_value = ['nearest help']
 
-        with patch.object(
-            self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}
-        ):
+        with patch.object(self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}):
             result = self.plugin.process(packet)
 
         self.assertIsInstance(result, list)
@@ -296,9 +293,7 @@ class TestRepeatHelpPluginProcess(unittest.TestCase):
         mock_nearest.command_name = 'nearest'
         mock_nearest.help_basic.return_value = ['nearest basic help']
 
-        with patch.object(
-            self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}
-        ):
+        with patch.object(self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}):
             result = self.plugin.process(packet)
 
         mock_nearest.help_basic.assert_called_once()
@@ -313,9 +308,7 @@ class TestRepeatHelpPluginProcess(unittest.TestCase):
         mock_nearest.command_name = 'nearest'
         mock_nearest.help_full.return_value = ['nearest full help line 1', 'line 2']
 
-        with patch.object(
-            self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}
-        ):
+        with patch.object(self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}):
             result = self.plugin.process(packet)
 
         mock_nearest.help_full.assert_called_once()
@@ -329,9 +322,7 @@ class TestRepeatHelpPluginProcess(unittest.TestCase):
         mock_nearest = MagicMock()
         mock_nearest.command_name = 'nearest'
 
-        with patch.object(
-            self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}
-        ):
+        with patch.object(self.plugin, '_get_repeat_plugins', return_value={'nearest': mock_nearest}):
             result = self.plugin.process(packet)
 
         self.assertIn("Unknown plugin 'unknown'", result)
@@ -381,14 +372,14 @@ class RepeatHelpPlugin(TieredHelpMixin, plugin.APRSDRegexCommandPluginBase):
     command_name = 'help'
 
     def help_basic(self) -> list[str]:
-        return ['help <plugin> or help <plugin> full']
+        return ["help <plugin> or help <plugin> full"]
 
     def help_full(self) -> list[str]:
         return [
-            'help - list available plugins',
-            'help <plugin> - basic help for plugin',
-            'help <plugin> full - detailed help',
-            'plugins: nearest, object, version',
+            "help - list available plugins",
+            "help <plugin> - basic help for plugin",
+            "help <plugin> full - detailed help",
+            "plugins: nearest, object, version",
         ]
 
     def setup(self):
@@ -461,9 +452,9 @@ class RepeatHelpPlugin(TieredHelpMixin, plugin.APRSDRegexCommandPluginBase):
             if plugin_names:
                 return [
                     "Send 'help <plugin>' or 'help <plugin> full'",
-                    f'plugins: {" ".join(plugin_names)}',
+                    f"plugins: {' '.join(plugin_names)}",
                 ]
-            return 'No plugins available'
+            return "No plugins available"
 
         # User wants help for a specific plugin
         if plugin_name in plugins:
@@ -529,17 +520,15 @@ class TestNearestPluginHelp(unittest.TestCase):
     def test_help_basic_messages_under_limit(self):
         for msg in self.plugin.help_basic():
             self.assertLessEqual(
-                len(msg),
-                MAX_APRS_MSG_LEN,
-                f'Message too long ({len(msg)} chars): {msg}',
+                len(msg), MAX_APRS_MSG_LEN,
+                f"Message too long ({len(msg)} chars): {msg}"
             )
 
     def test_help_full_messages_under_limit(self):
         for msg in self.plugin.help_full():
             self.assertLessEqual(
-                len(msg),
-                MAX_APRS_MSG_LEN,
-                f'Message too long ({len(msg)} chars): {msg}',
+                len(msg), MAX_APRS_MSG_LEN,
+                f"Message too long ({len(msg)} chars): {msg}"
             )
 
     def test_help_returns_help_basic(self):
@@ -567,17 +556,15 @@ class TestNearestObjectPluginHelp(unittest.TestCase):
     def test_help_basic_messages_under_limit(self):
         for msg in self.plugin.help_basic():
             self.assertLessEqual(
-                len(msg),
-                MAX_APRS_MSG_LEN,
-                f'Message too long ({len(msg)} chars): {msg}',
+                len(msg), MAX_APRS_MSG_LEN,
+                f"Message too long ({len(msg)} chars): {msg}"
             )
 
     def test_help_full_messages_under_limit(self):
         for msg in self.plugin.help_full():
             self.assertLessEqual(
-                len(msg),
-                MAX_APRS_MSG_LEN,
-                f'Message too long ({len(msg)} chars): {msg}',
+                len(msg), MAX_APRS_MSG_LEN,
+                f"Message too long ({len(msg)} chars): {msg}"
             )
 ```
 
@@ -606,23 +593,22 @@ class NearestPlugin(
 
 3. DELETE the existing `help()` method (around line 133) and replace with:
 ```python
-def help_basic(self) -> list[str]:
-    return [
-        'n [#] [band] [+filter] ex: n 3 70cm +echo',
-        'bands:2m,70cm,6m,1.25m filters:echo,dmr,dstar',
-    ]
+    def help_basic(self) -> list[str]:
+        return [
+            "n [#] [band] [+filter] ex: n 3 70cm +echo",
+            "bands:2m,70cm,6m,1.25m filters:echo,dmr,dstar",
+        ]
 
-
-def help_full(self) -> list[str]:
-    return [
-        'n [#] [band] [+filter] - find nearest repeaters',
-        'bands: 2m,70cm,6m,1.25m,33cm,23cm,13cm,9cm,5cm,3cm',
-        'filters: echo,irlp,dmr,dstar,ares,races,skywarn',
-        'filters: allstar,wires,fm',
-        'response: CALL FREQ OFFSET TONE DIST DIR',
-        'ex: n 3 70cm +echo (3 70cm echolink repeaters)',
-        'ex: n 5 2m +dmr (5 2m DMR repeaters)',
-    ]
+    def help_full(self) -> list[str]:
+        return [
+            "n [#] [band] [+filter] - find nearest repeaters",
+            "bands: 2m,70cm,6m,1.25m,33cm,23cm,13cm,9cm,5cm,3cm",
+            "filters: echo,irlp,dmr,dstar,ares,races,skywarn",
+            "filters: allstar,wires,fm",
+            "response: CALL FREQ OFFSET TONE DIST DIR",
+            "ex: n 3 70cm +echo (3 70cm echolink repeaters)",
+            "ex: n 5 2m +dmr (5 2m DMR repeaters)",
+        ]
 ```
 
 - [ ] **Step 4: Update NearestObjectPlugin help methods**
@@ -642,21 +628,20 @@ In `NearestObjectPlugin` class (around line 395), DELETE the existing `help()` m
 
 Then ADD the new tiered help methods in its place:
 ```python
-def help_basic(self) -> list[str]:
-    return [
-        'o [#] [band] [+filter] ex: o 2 2m +irlp',
-        'bands:2m,70cm,6m,1.25m filters:echo,dmr,dstar',
-    ]
+    def help_basic(self) -> list[str]:
+        return [
+            "o [#] [band] [+filter] ex: o 2 2m +irlp",
+            "bands:2m,70cm,6m,1.25m filters:echo,dmr,dstar",
+        ]
 
-
-def help_full(self) -> list[str]:
-    return [
-        'o [#] [band] [+filter] - repeaters as APRS objects',
-        'bands: 2m,70cm,6m,1.25m,33cm,23cm,13cm,9cm,5cm,3cm',
-        'filters: echo,irlp,dmr,dstar,ares,races,skywarn',
-        'filters: allstar,wires,fm',
-        'ex: o 2 70cm (2 nearest 70cm as objects)',
-    ]
+    def help_full(self) -> list[str]:
+        return [
+            "o [#] [band] [+filter] - repeaters as APRS objects",
+            "bands: 2m,70cm,6m,1.25m,33cm,23cm,13cm,9cm,5cm,3cm",
+            "filters: echo,irlp,dmr,dstar,ares,races,skywarn",
+            "filters: allstar,wires,fm",
+            "ex: o 2 70cm (2 nearest 70cm as objects)",
+        ]
 ```
 
 Note: `NearestObjectPlugin` inherits from `NearestPlugin`, which now inherits from `TieredHelpMixin`. The mixin is acquired through inheritance (Python MRO handles this correctly). By removing the old `help()` method and adding `help_basic()` and `help_full()`, the mixin's `help()` method will be inherited and used (which calls `help_basic()`).
@@ -716,17 +701,15 @@ class TestVersionPluginHelp(unittest.TestCase):
     def test_help_basic_messages_under_limit(self):
         for msg in self.plugin.help_basic():
             self.assertLessEqual(
-                len(msg),
-                MAX_APRS_MSG_LEN,
-                f'Message too long ({len(msg)} chars): {msg}',
+                len(msg), MAX_APRS_MSG_LEN,
+                f"Message too long ({len(msg)} chars): {msg}"
             )
 
     def test_help_full_messages_under_limit(self):
         for msg in self.plugin.help_full():
             self.assertLessEqual(
-                len(msg),
-                MAX_APRS_MSG_LEN,
-                f'Message too long ({len(msg)} chars): {msg}',
+                len(msg), MAX_APRS_MSG_LEN,
+                f"Message too long ({len(msg)} chars): {msg}"
             )
 
     def test_help_returns_help_basic(self):
@@ -767,10 +750,10 @@ class VersionPlugin(TieredHelpMixin, plugin.APRSDRegexCommandPluginBase):
         self.enabled = True
 
     def help_basic(self) -> list[str]:
-        return ['v - shows REPEAT plugin version']
+        return ["v - shows REPEAT plugin version"]
 
     def help_full(self) -> list[str]:
-        return ['v or version - shows REPEAT plugin version']
+        return ["v or version - shows REPEAT plugin version"]
 
     def process(self, packet):
         """This is called when a received packet matches self.command_regex."""
@@ -826,9 +809,8 @@ class TestHelpIntegration(unittest.TestCase):
         for p in plugins:
             for msg in p.help_basic():
                 self.assertLessEqual(
-                    len(msg),
-                    MAX_APRS_MSG_LEN,
-                    f'{p.command_name} basic help too long ({len(msg)}): {msg}',
+                    len(msg), MAX_APRS_MSG_LEN,
+                    f"{p.command_name} basic help too long ({len(msg)}): {msg}"
                 )
 
     def test_all_full_help_messages_under_limit(self):
@@ -842,9 +824,8 @@ class TestHelpIntegration(unittest.TestCase):
         for p in plugins:
             for msg in p.help_full():
                 self.assertLessEqual(
-                    len(msg),
-                    MAX_APRS_MSG_LEN,
-                    f'{p.command_name} full help too long ({len(msg)}): {msg}',
+                    len(msg), MAX_APRS_MSG_LEN,
+                    f"{p.command_name} full help too long ({len(msg)}): {msg}"
                 )
 ```
 
