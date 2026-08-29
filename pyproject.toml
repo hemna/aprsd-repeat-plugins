@@ -99,6 +99,7 @@ dependencies = [
     "oslo-config",
     "pyproj",
     "urllib3>=2.4.0",
+    "aprsd",
 ]
 
 # List additional groups of dependencies here (e.g. development
@@ -141,10 +142,7 @@ dev = [
 "Bug Reports" = "https://github.com/hemna/aprsd-repeat-plugins/issues"
 "Source" = "https://github.com/hemna/aprsd-repeat-plugins"
 
-# The following would provide a command line executable called `sample`
-# which executes the function `main` from this package when invoked.
 [project.scripts]
-aprsd = "aprsd.main:main"
 aprsd-repeat-plugins-export-config = "aprsd_repeat_plugins.cli:main"
 
 [project.entry-points."oslo.config.opts"]
@@ -193,6 +191,7 @@ exclude = [
     "dist",
     ".eggs",
     "*.egg-info",
+    "docs/superpowers",
 ]
 
 [tool.ruff.lint]
