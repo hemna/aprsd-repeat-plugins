@@ -8,11 +8,13 @@ Installation
 Stable release
 --------------
 
-To install aprsd-repeat-plugins, run this command in your terminal:
+Activate the Python environment where your APRSd server is installed.
+The server supplies the ``aprsd`` package at runtime. Install the plugins
+in that same environment:
 
 .. code-block:: console
 
-    $ pip install aprsd-repeat-plugins
+    $ python -m pip install aprsd-repeat-plugins
 
 This is the preferred method to install, as it will always install the most recent stable release.
 
@@ -40,11 +42,11 @@ Or download the `tarball`_:
 
     $ curl -OJL https://github.com/hemna/aprsd-repeat-plugins/tarball/master
 
-Once you have a copy of the source, you can install it with:
+From the source directory, use the same APRSd environment:
 
 .. code-block:: console
 
-    $ python setup.py install
+    $ python -m pip install .
 
 
 .. _Github repo: https://github.com/hemna/aprsd-repeat-plugins
