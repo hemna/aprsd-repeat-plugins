@@ -27,7 +27,9 @@ APRSD plugins for finding the nearest repeaters to your last APRS beacon locatio
 
 ## Installation
 
-You can install APRSD REPEAT Service Plugins via pip from PyPI:
+Install the plugins in the same Python environment as your APRSD server.
+The server provides `aprsd` at runtime. Installing the plugins from PyPI
+will not install or upgrade the server:
 
 ```bash
 pip install aprsd-repeat-plugins
@@ -358,9 +360,9 @@ python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
-3. Install dependencies:
+3. Install the APRSD host and development dependencies:
 ```bash
-pip install -e ".[dev]"
+pip install aprsd -e ".[dev]"
 ```
 
 ### Running Tests
